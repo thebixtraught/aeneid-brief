@@ -1,0 +1,56 @@
+# Secrets — must come first
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.python-version
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build
+*.egg-info/
+dist/
+build/
+
+# Audio binaries — MP3s ship to GitHub Releases per spec §9.1, not into git
+# All other per-episode artifacts (script.md, research-notes.md, flags.md,
+# sources.md, episode.json) ARE tracked — see spec §6.2 (diffs are the record).
+episodes/*/audio.mp3
+
+# Logs
+*.log
+logs/
+
+# Pipeline scratch
+.scratch/
+*.tmp
+*.bak
+
+# Local-only state backups — snapshots only, not the canonical state files
+# (state/beats/*.md, state/watch-list.md, state/last-episode-summary.md
+# remain tracked per spec §6.2)
+state/.backups/
+
+# Local-only config overrides
+config/*.local.yaml
+config/local/
+
+# Node, if ever needed
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
